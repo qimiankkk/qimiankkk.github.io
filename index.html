@@ -18,14 +18,14 @@
     --stage-ink:#eceae4;
     --stage-quiet:#8b8f98;
     --gold:#c9a24a;
-    --measure:34rem;
+    --measure:45rem;
     --wide:76rem;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--paper);color:var(--ink);
     font-family:"EB Garamond",Garamond,"Times New Roman",serif;
-    font-size:1.1875rem;line-height:1.6;font-kerning:normal;
+    font-size:1.3125rem;line-height:1.6;font-kerning:normal;
     font-variant-numeric:oldstyle-nums}
   a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
   a:hover{color:var(--quiet)}
@@ -36,9 +36,9 @@
   .wide{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
 
   /* opening */
-  header.cover{max-width:46rem;min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  header.cover{max-width:52rem;padding-top:24vh;display:flex;flex-direction:column;align-items:center;text-align:center}
   header.cover h1{font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}
-  header.cover p{margin:0 0 1em;max-width:40rem}
+  header.cover p{margin:0 0 1em;max-width:46rem}
   header.cover .apply{color:var(--quiet)}
 
   /* work headings */
@@ -46,19 +46,20 @@
   .work h2{font-weight:400;font-style:italic;font-size:clamp(2rem,4vw,2.75rem);line-height:1.15;margin:0 0 .2em}
   .work .when{color:var(--quiet);margin:0 0 1.4em}
   .work p{margin:0 0 1em}
-  .note{color:var(--quiet);font-size:1rem}
+  .note{color:var(--quiet);font-size:1.1rem}
+  #twelve-songs{padding-top:5.5rem}
 
   /* twelve songs stage */
-  .stage{--h:min(calc(94vw * .38), 74vh);background:var(--stage);color:var(--stage-ink);margin-top:3rem;padding:3vw 0 2.25rem}
+  .stage{background:var(--stage);color:var(--stage-ink);margin-top:3rem;padding:3vw 0 2.25rem}
   .stage .wide{max-width:none;padding:0 3vw}
-  .frame{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5vw;align-items:stretch}
-  .video{position:relative;height:var(--h);aspect-ratio:1772/1080;background:#000;cursor:pointer}
+  .frame{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:2vw;align-items:center}
+  .video{position:relative;width:100%;aspect-ratio:1772/1080;background:#000;cursor:pointer}
   .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}
   .video video.on{opacity:1}
   .play{position:absolute;inset:0;margin:auto;width:5.5rem;height:5.5rem;border-radius:50%;border:1px solid rgba(236,234,228,.6);background:rgba(23,26,32,.45);color:var(--stage-ink);font:inherit;font-size:1.05rem;cursor:pointer}
   .play:hover{background:rgba(23,26,32,.7)}
   .play[hidden]{display:none}
-  .photo{position:relative;height:var(--h)}
+  .photo{position:relative;width:100%;aspect-ratio:1.12;max-height:84vh}
   .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s ease}
   .photo img.on{opacity:1}
 
@@ -67,13 +68,13 @@
   .controls{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:1.75rem 0 .75rem}
   .controls .now{font-size:1.5rem;font-style:italic}
   .controls .btns{display:flex;gap:1.5rem}
-  .mode{background:none;border:0;color:var(--stage-quiet);font:inherit;font-size:1rem;cursor:pointer;padding:.2rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .mode{background:none;border:0;color:var(--stage-quiet);font:inherit;font-size:1.1rem;cursor:pointer;padding:.2rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
   .mode:hover{color:var(--stage-ink)}
 
   ol.songs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 1.5rem;counter-reset:s}
   ol.songs li{counter-increment:s}
-  ol.songs button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.6rem 1fr;width:100%;cursor:pointer;padding:.55rem 0 .6rem;color:var(--stage-quiet);font-size:1.05rem;line-height:1.3;border-top:1px solid #2c3039;position:relative}
-  ol.songs button::before{content:counter(s);font-size:.9rem;padding-top:.1rem}
+  ol.songs button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1.8rem 1fr;width:100%;cursor:pointer;padding:.6rem 0 .65rem;color:var(--stage-quiet);font-size:1.2rem;line-height:1.3;border-top:1px solid #2c3039;position:relative}
+  ol.songs button::before{content:counter(s);font-size:1rem;padding-top:.1rem}
   ol.songs button:hover{color:var(--stage-ink)}
   ol.songs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   ol.songs button[aria-current="true"]{color:var(--stage-ink)}
@@ -82,20 +83,23 @@
   ol.songs button[aria-current="true"] .bar{background:var(--gold)}
 
   /* collage */
-  .collage{columns:3;column-gap:1.25rem;margin-top:3rem}
-  .collage figure{break-inside:avoid;margin:0 0 1.25rem}
-  .collage figcaption,.cap{color:var(--quiet);font-size:1rem;margin-top:.45rem;line-height:1.4}
+  .collage{margin-top:3rem}
+  .crow{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.75rem}
+  .poem{flex:calc(var(--a) * 10) 1 0;margin:0;min-width:0}
+  .poem .imgs{display:flex;gap:.5rem}
+  .poem img{flex:calc(var(--r) * 10) 1 0;min-width:0;width:100%;aspect-ratio:var(--r);object-fit:cover}
+  .collage figcaption,.cap{color:var(--quiet);font-size:1.1rem;margin-top:.5rem;line-height:1.4}
 
   /* ensemble */
   .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
   .embed{position:relative;aspect-ratio:16/9;background:#000}
   .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .pair h3{font-weight:500;font-size:1.15rem;margin:.9rem 0 .1rem}
-  .pair p{margin:0;color:var(--quiet);font-size:1rem;line-height:1.45}
+  .pair h3{font-weight:500;font-size:1.3rem;margin:.9rem 0 .1rem}
+  .pair p{margin:0;color:var(--quiet);font-size:1.1rem;line-height:1.45}
 
   /* film */
   .film{margin-top:2rem;padding:1.5rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-  .film dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.5rem;margin:0 0 1rem;font-size:1rem}
+  .film dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1.5rem;margin:0 0 1rem;font-size:1.1rem}
   .film dt{color:var(--quiet)}
   .film dd{margin:0}
 
@@ -103,20 +107,19 @@
   .coda .embed{margin-top:2.5rem}
   .coda blockquote{margin:2rem 0 0;padding:0;font-size:1.3rem;line-height:1.5}
 
-  footer.col{padding-top:7rem;padding-bottom:4rem;color:var(--quiet);font-size:1rem}
+  footer.col{padding-top:7rem;padding-bottom:4rem;color:var(--quiet);font-size:1.1rem}
 
   @media (max-width:900px){
-    .stage{--h:auto}
     .frame{grid-template-columns:1fr;gap:1rem}
-    .video{height:auto;width:100%}
-    .photo{height:62vw}
+    .photo{aspect-ratio:auto;height:70vw}
     ol.songs{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .collage{columns:2}
     .pair{grid-template-columns:1fr}
   }
   @media (max-width:520px){
     body{font-size:1.125rem}
-    .collage{columns:1}
+    .crow{display:block;margin:0}
+    .poem{margin-bottom:1.75rem}
+    .poem[style*="--a:."]{max-width:75%}
     .work{padding-top:5rem}
   }
   @media (prefers-reduced-motion:reduce){
@@ -171,17 +174,24 @@
   </div>
   <div class="wide">
     <div class="collage">
-      <figure><img src="img/collage/poem-dream.jpg" alt="Collage poem over a painted portrait, beginning 'I am about to leave your dream'" loading="lazy"></figure>
-      <figure><img src="img/collage/street-wall.jpg" alt="A small collage poem taped to a grey brick wall beside a weed" loading="lazy"><figcaption>Posted on a wall in SoHo</figcaption></figure>
-      <figure><img src="img/collage/poem-puppy.jpg" alt="Collage poem over a split portrait, beginning 'Hello, puppy'" loading="lazy"></figure>
-      <figure><img src="img/collage/street-broadway.jpg" alt="A street corner on Broadway with a collage poem on a lamppost" loading="lazy"><figcaption>Broadway</figcaption></figure>
-      <figure><img src="img/collage/poem-street.jpg" alt="Black and white collage poem, beginning 'a melancholy dove once told me'" loading="lazy"></figure>
-      <figure><img src="img/collage/sixty-seconds.jpg" alt="Reading a collage poem on stage at Sixty Seconds" loading="lazy"><figcaption>Reading at Sixty Seconds</figcaption></figure>
-      <figure><img src="img/collage/poem-figment.jpg" alt="Collage poem on a red portrait, beginning 'God is a figment of'" loading="lazy"></figure>
-      <figure><img src="img/collage/collab-box.jpg" alt="A box of cut word fragments prepared for the collaboration" loading="lazy"><figcaption>Fragments for the collaboration</figcaption></figure>
-      <figure><img src="img/collage/street-bin.jpg" alt="A collage poem pasted on a graffitied bin below a flower box" loading="lazy"></figure>
-      <figure><img src="img/collage/collab-poem.jpg" alt="The long collaborative collage poem held up on a sheet of paper" loading="lazy"><figcaption>The poem we made together</figcaption></figure>
-      <figure><img src="img/collage/poem-cannibals.jpg" alt="Collage poem across a painted face" loading="lazy"></figure>
+      <div class="crow">
+        <figure class="poem" style="--a:2.5"><div class="imgs"><img src="img/collage/three-a.jpg" alt="A collage poem on a brick planter wall" style="--r:1.5" loading="lazy"><img src="img/collage/three-b.jpg" alt="Collage poem over a split portrait, beginning 'Hello, puppy'" style="--r:1" loading="lazy"></div><figcaption>4th Ave &amp; 10th St</figcaption></figure>
+        <figure class="poem" style="--a:1.334"><div class="imgs"><img src="img/collage/one-a.jpg" alt="Street corner at Broadway and 12th Street" style="--r:0.667" loading="lazy"><img src="img/collage/one-b.jpg" alt="A collage poem pasted on a lamppost among flyers" style="--r:0.667" loading="lazy"></div><figcaption>Broadway &amp; 12th St</figcaption></figure>
+      </div>
+      <div class="crow">
+        <figure class="poem" style="--a:3.0"><div class="imgs"><img src="img/collage/four-a.jpg" alt="A collage poem on a lamppost box, street behind" style="--r:1.5" loading="lazy"><img src="img/collage/four-b.jpg" alt="Close view of the collage poem on the lamppost box" style="--r:1.5" loading="lazy"></div><figcaption>Houston St &amp; Mercer St</figcaption></figure>
+        <figure class="poem" style="--a:0.75"><div class="imgs"><img src="img/collage/ongoings.jpg" alt="Collage poem on a red portrait, beginning 'God is a figment of'" style="--r:0.75" loading="lazy"></div></figure>
+      </div>
+      <div class="crow">
+        <figure class="poem" style="--a:2.167"><div class="imgs"><img src="img/collage/five-a.jpg" alt="A small collage poem on a grey brick wall beside a weed" style="--r:0.667" loading="lazy"><img src="img/collage/five-b.jpg" alt="Close view of the collage poem on the brick wall" style="--r:1.5" loading="lazy"></div><figcaption>Mercer St &amp; W 3rd St</figcaption></figure>
+        <figure class="poem" style="--a:1.667"><div class="imgs"><img src="img/collage/two-a.jpg" alt="A collage poem on a signal box at Union Square" style="--r:0.667" loading="lazy"><img src="img/collage/two-b.jpg" alt="Black and white collage poem, beginning 'a melancholy dove once told me'" style="--r:1" loading="lazy"></div><figcaption>Union Square</figcaption></figure>
+      </div>
+      <div class="crow">
+        <figure class="poem" style="--a:1.334"><div class="imgs"><img src="img/collage/six-a.jpg" alt="A collage poem in a diamond frame on a dark wall" style="--r:0.667" loading="lazy"><img src="img/collage/six-b.jpg" alt="Close view of a collage poem across a painted face" style="--r:0.667" loading="lazy"></div><figcaption>In a scaffolding passage on W 4th St</figcaption></figure>
+        <figure class="poem" style="--a:1.333"><div class="imgs"><img src="img/collage/collab-box.jpg" alt="A box of cut word fragments prepared for the collaboration" style="--r:1.333" loading="lazy"></div><figcaption>Fragments for the collaboration</figcaption></figure>
+        <figure class="poem" style="--a:.75"><div class="imgs"><img src="img/collage/collab-poem.jpg" alt="A collaborative collage poem held up on a sheet of paper" style="--r:.75" loading="lazy"></div><figcaption>One of the poems we made in the collaboration</figcaption></figure>
+        <figure class="poem" style="--a:0.608"><div class="imgs"><img src="img/collage/sixty-seconds.jpg" alt="Reading a collage poem on stage at Sixty Seconds" style="--r:0.608" loading="lazy"></div><figcaption>Reading at Sixty Seconds</figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -209,6 +219,21 @@
   </div>
 </section>
 
+<!-- ============ CODA ============ -->
+<section class="work coda" id="coda" aria-labelledby="co-h">
+  <div class="col">
+    <h2 id="co-h">Played during a break in a thirteen-hour study session</h2>
+    <p class="when">December 14, 2026</p>
+    <p>I chose this take among all, the one that was full of mistakes. Halfway through, I almost completely messed up. Overwhelmed, I began to cry.</p>
+    <p>I recorded this during a break in a thirteen-hour study session during finals week. Before sitting down at the piano, I was exhausted, anxious, and full of self-doubt. I could feel my hands shaking.</p>
+    <p>I chose to submit this recording because it truly captured what music means to me. Playing has never been about demonstrating perfect technique. This piece holds years of memories for me; this evening, playing it helped me forgive myself and find my way back to courage.</p>
+    <p>As I write this, I&rsquo;m watching the video again. When it reached that moment (<a href="#coda-video" id="jump">2:39</a>), I&rsquo;m moved all over again.</p>
+  </div>
+  <div class="col">
+    <div class="embed" id="coda-video"></div>
+  </div>
+</section>
+
 <!-- ============ FILM ============ -->
 <section class="work" id="another" aria-labelledby="an-h">
   <div class="col">
@@ -223,21 +248,6 @@
       </dl>
       <a href="https://www.bilibili.com/video/BV1AY4y1678h/" target="_blank" rel="noopener">Watch on bilibili</a>
     </div>
-  </div>
-</section>
-
-<!-- ============ CODA ============ -->
-<section class="work coda" id="coda" aria-labelledby="co-h">
-  <div class="col">
-    <h2 id="co-h">Played during a break in a thirteen-hour study session</h2>
-    <p class="when">December 14, 2026</p>
-    <p>I chose this take among all, the one that was full of mistakes. Halfway through, I almost completely messed up. Overwhelmed, I began to cry.</p>
-    <p>I recorded this during a break in a thirteen-hour study session during finals week. Before sitting down at the piano, I was exhausted, anxious, and full of self-doubt. I could feel my hands shaking.</p>
-    <p>I chose to submit this recording because it truly captured what music means to me. Playing has never been about demonstrating perfect technique. This piece holds years of memories for me; this evening, playing it helped me forgive myself and find my way back to courage.</p>
-    <p>As I write this, I&rsquo;m watching the video again. When it reached that moment (<a href="#coda-video" id="jump">2:39</a>), I&rsquo;m moved all over again.</p>
-  </div>
-  <div class="col">
-    <div class="embed" id="coda-video"></div>
   </div>
 </section>
 
