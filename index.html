@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qimian (Michelle) Zhu, Portfolio</title>
-<meta name="description" content="Artistic portfolio of Qimian (Michelle) Zhu: piano, photography, collage poetry, percussion, and film.">
+<title>In Other Forms, Michelle Q. Zhu</title>
+<meta name="description" content="In Other Forms: music, photography, poetry, and film by Michelle Q. Zhu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -38,8 +38,12 @@
   /* opening */
   header.cover{max-width:52rem;padding-top:24vh;display:flex;flex-direction:column;align-items:center;text-align:center}
   header.cover h1{font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}
-  header.cover p{margin:0 0 1em;max-width:46rem}
-  header.cover .apply{color:var(--quiet)}
+  header.cover h1{margin-bottom:.25em}
+  header.cover .sub{font-style:italic;font-size:1.45rem;margin:0 0 1.6rem}
+  header.cover .name{margin:0 0 3rem;letter-spacing:.02em}
+  header.cover .intro{max-width:46rem;text-align:left}
+  header.cover .intro p{margin:0 0 1em}
+  header.cover .apply{color:var(--quiet);font-size:1.1rem;line-height:1.5;margin-top:1.6rem}
 
   /* work headings */
   .work{padding:7rem 0 0}
@@ -47,6 +51,7 @@
   .work .when{color:var(--quiet);margin:0 0 1.4em}
   .work p{margin:0 0 1em}
   .note{color:var(--quiet);font-size:1.1rem}
+  .howto{color:var(--quiet)}
   #twelve-songs{padding-top:5.5rem}
 
   /* twelve songs stage */
@@ -111,6 +116,16 @@
   .stills img{width:100%;aspect-ratio:16/9;object-fit:cover}
   .coda blockquote{margin:2rem 0 0;padding:0;font-size:1.3rem;line-height:1.5}
 
+  /* lightbox */
+  .poem img{cursor:zoom-in}
+  .lb{position:fixed;inset:0;margin:0;z-index:50;background:rgba(15,17,21,.97);display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
+  .lb[hidden]{display:none}
+  .lb img{max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;cursor:zoom-out}
+  .lb figcaption{position:absolute;left:0;right:0;bottom:1.2vh;text-align:center;color:var(--stage-quiet);font-size:1.05rem}
+  .lb button{position:absolute;background:none;border:0;color:var(--stage-ink);font:inherit;font-size:2.4rem;line-height:1;cursor:pointer;padding:1rem}
+  .lb .x{top:.5rem;right:1rem;font-size:2rem}
+  .lb .prev{left:.5rem;top:50%;transform:translateY(-50%)}
+  .lb .next{right:.5rem;top:50%;transform:translateY(-50%)}
   footer.col{padding-top:7rem;padding-bottom:4rem;color:var(--quiet);font-size:1.1rem}
 
   @media (max-width:900px){
@@ -137,10 +152,13 @@
 <body>
 
 <header class="cover col">
-  <h1>Qimian (Michelle) Zhu</h1>
-  <p class="apply">Portfolio for the Program in Media Arts and Sciences, MIT Media Lab. Applying to the Multisensory Intelligence, Opera of the Future, and Molecular Machines groups.</p>
-  <p>This portfolio gathers my artistic work. My research in machine learning and knowledge graphs is described in my Statement of Objectives and CV.</p>
-  <p>Most of what is here is made by laying one thing over another: a photograph exposed twice on the same frame, a poem cut from other people's books, a piece of music that holds years of memory. I have come to think of my practice as double exposure.</p>
+  <h1>In Other Forms</h1>
+  <p class="sub">Music, Photography, Poetry, and Film</p>
+  <p class="name">Michelle Q. Zhu</p>
+  <div class="intro">
+    <p>This portfolio gathers my artistic work in music, photography, collage poetry, and film. These practices give form to experiences I return to over time: memories held in a piece of music, words that become personal when rearranged, and feelings that change when shared in public. Alongside my training in mathematics and my work in research and engineering, they have shaped how I notice, imagine, and make things. I bring this part of myself to the MIT Media Lab, where I hope to bring artistic imagination and technical inquiry into closer conversation.</p>
+    <p class="apply">Media Arts and Sciences, MIT.<br>Research groups of interest: Multisensory Intelligence, Opera of the Future, and Molecular Machines.</p>
+  </div>
 </header>
 
 <!-- ============ TWELVE SONGS ============ -->
@@ -148,8 +166,9 @@
   <div class="col">
     <h2 id="ts-h">Twelve Songs</h2>
     <p class="when">Piano performance and double-exposure photographs, summer 2024</p>
-    <p>On a summer evening I played twelve pieces on the central lawn of Madison Square Park, beneath a white bedsheet that covered me and the piano entirely. Each piece has stayed with me for years. Afterward I made one double-exposure photograph for each, rewinding the film to lay two moments of my life onto a single frame.</p>
-    <p>Each piece is a short excerpt from that evening, shown beside its photograph. Press play to hear all twelve in order, about three minutes, or choose a title.</p>
+    <p>On a summer evening, I played twelve pieces on the central lawn of Madison Square Park, beneath a white bedsheet that covered both me and the piano. Each piece had been with me for years, gathering memories and associations as my life changed.</p>
+    <p>The performance and photographs form two parallel parts of Twelve Songs. In film photography, double exposure brings separate images together on the same frame. Here, each photograph accompanies one piece, layering moments from my life that coexist in the music.</p>
+    <p class="howto">Below, a short excerpt of each piece plays beside its photograph. Press play to hear all twelve in order, about three minutes in total, or click any of the twelve titles to go straight to that piece.</p>
   </div>
 
   <div class="stage">
@@ -177,7 +196,8 @@
   <div class="col">
     <h2 id="cp-h">Collage Poetry in New York City</h2>
     <p class="when">Street poems, a live reading, and a collaboration, summer 2024</p>
-    <p>I cut words and images from books on the outdoor shelves of the Strand bookstore and rebuilt them into poems, then posted the poems on street corners around Manhattan. I read the series at Sixty Seconds, a live show with an audience of two hundred, and later gathered dozens of New York artists to make one long collage poem together.</p>
+    <p>I cut words and images from books on the outdoor shelves of the Strand bookstore and reassembled them into poems, which I then posted on street corners around New York City. I read the series at Sixty Seconds, a live show in Manhattan with an audience of two hundred, and later brought together dozens of New York artists to create one long collage poem together.</p>
+    <p class="howto">Click any photograph to see it larger.</p>
   </div>
   <div class="wide">
     <div class="collage">
@@ -206,7 +226,7 @@
 <!-- ============ ENSEMBLE ============ -->
 <section class="work" id="ensemble" aria-labelledby="en-h">
   <div class="col">
-    <h2 id="en-h">Percussion Ensemble</h2>
+    <h2 id="en-h">Percussion Ensemble Concerts</h2>
     <p class="when">NYU Percussion Studies, Steinhardt</p>
     <p>Alongside piano, from 2024 to 2025 I played with the percussion ensembles of NYU Steinhardt's Percussion Studies program, as the lead for non-percussion majors. Both videos start at my part.</p>
   </div>
@@ -233,9 +253,9 @@
       <h2 id="co-h">If I were applying to a music program, this is the worst submission ever</h2>
       <p class="when">December 14, 2026</p>
     <p>I chose this take among all, the one that was full of mistakes. Halfway through, I almost completely messed up. Overwhelmed, I began to cry.</p>
-    <p>I recorded this during a break in a thirteen-hour study session during finals week. Before sitting down at the piano, I was exhausted, anxious, and full of self-doubt. I could feel my hands shaking.</p>
+    <p>I recorded this during a break in a thirteen-hour study session during finals week. Before sitting down at the piano, I was exhausted, anxious, and full of self-doubt.</p>
     <p>I chose to submit this recording because it truly captured what music means to me. Playing has never been about demonstrating perfect technique. This piece holds years of memories for me; this evening, playing it helped me forgive myself and find my way back to courage.</p>
-    <p>As I write this, I&rsquo;m watching the video again. When it reached that moment (<a href="#coda-video" id="jump">2:39</a>), I&rsquo;m moved all over again.</p>
+    <p>As I write this, I&rsquo;m watching the video again. When it reached that moment (<a href="#coda-video" id="jump">3:27</a>), I&rsquo;m moved all over again.</p>
     </div>
     <div class="embed tall" id="coda-video"></div>
   </div>
@@ -246,12 +266,14 @@
   <div class="col">
     <h2 id="an-h">Another, a short film</h2>
     <p class="when">Made in high school, Beijing</p>
-    <p>A twenty-minute film made with my classmates for the film festival at the High School Affiliated to Renmin University of China, Beijing.</p>
+    <p>In high school, I led twenty classmates in making Another, a twenty-minute short film, alongside our demanding coursework. I wrote, directed, filmed, and edited the story of two outsiders who exchange places between worlds at opposite extremes: relentless competition and complete disengagement. Their encounter with each other&rsquo;s world was my way of questioning the environment I lived in, where competition and rankings shaped every aspect of daily life. The film won multiple awards at our school&rsquo;s film festival.</p>
+    <p>Years later, after leaving the path toward China&rsquo;s national college entrance exam and moving across the world, I watched the film again. When I recognized that I am the one stepping into another world, I realized what I had once written into a story had become a choice I made in my own life.</p>
     <div class="film">
       <dl>
         <dt>My roles</dt><dd>Director, screenwriter, cinematographer, editor</dd>
         <dt>Length</dt><dd>About 20 minutes</dd>
         <dt>Language</dt><dd>Mandarin, without English subtitles</dd>
+        <dt>School</dt><dd>High School Affiliated to Renmin University of China, Beijing</dd>
       </dl>
       <a href="https://www.bilibili.com/video/BV1AY4y1678h/" target="_blank" rel="noopener">Watch on bilibili</a>
     </div>
@@ -266,8 +288,16 @@
   </div>
 </section>
 
+<figure class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged photograph">
+  <img id="lb-img" alt="">
+  <figcaption id="lb-cap"></figcaption>
+  <button class="prev" type="button" aria-label="Previous photograph">&lsaquo;</button>
+  <button class="next" type="button" aria-label="Next photograph">&rsaquo;</button>
+  <button class="x" type="button" aria-label="Close">&times;</button>
+</figure>
+
 <footer class="col">
-  Qimian (Michelle) Zhu, <a href="mailto:qz2479@nyu.edu">qz2479@nyu.edu</a>
+  Michelle Q. Zhu, <a href="mailto:qz2479@nyu.edu">qz2479@nyu.edu</a>
 </footer>
 
 <script>
@@ -386,8 +416,36 @@ codaFrame(0, false);
 document.getElementById("jump").addEventListener("click", e => {
   e.preventDefault();
   vids[current].pause(); setPaused(true);
-  codaFrame(159, true);
+  codaFrame(207, true);
   coda.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+});
+
+/* ---------- collage lightbox ---------- */
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
+const shots = [...document.querySelectorAll(".poem img")];
+let shot = 0, lastFocus = null;
+function openLb(i) {
+  shot = (i + shots.length) % shots.length;
+  const im = shots[shot];
+  lbImg.src = im.src; lbImg.alt = im.alt;
+  lbCap.textContent = im.closest("figure").querySelector("figcaption")?.textContent || "";
+  if (lb.hidden) { lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".x").focus(); }
+}
+function closeLb() { lb.hidden = true; document.body.style.overflow = ""; lastFocus?.focus(); }
+shots.forEach((im, i) => {
+  im.tabIndex = 0; im.setAttribute("role", "button");
+  im.addEventListener("click", () => openLb(i));
+  im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(i); } });
+});
+lb.addEventListener("click", e => { if (e.target === lb || e.target === lbImg) closeLb(); });
+lb.querySelector(".x").addEventListener("click", closeLb);
+lb.querySelector(".prev").addEventListener("click", () => openLb(shot - 1));
+lb.querySelector(".next").addEventListener("click", () => openLb(shot + 1));
+document.addEventListener("keydown", e => {
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLb();
+  else if (e.key === "ArrowLeft") openLb(shot - 1);
+  else if (e.key === "ArrowRight") openLb(shot + 1);
 });
 </script>
 </body>
