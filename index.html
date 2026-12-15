@@ -104,7 +104,11 @@
   .film dd{margin:0}
 
   /* coda */
-  .coda .embed{margin-top:2.5rem}
+  .coda-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4rem;align-items:start}
+  .coda-text{max-width:var(--measure)}
+  .embed.tall{height:min(86vh,52rem);aspect-ratio:9/16;position:sticky;top:7vh}
+  .stills{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
+  .stills img{width:100%;aspect-ratio:16/9;object-fit:cover}
   .coda blockquote{margin:2rem 0 0;padding:0;font-size:1.3rem;line-height:1.5}
 
   footer.col{padding-top:7rem;padding-bottom:4rem;color:var(--quiet);font-size:1.1rem}
@@ -114,10 +118,13 @@
     .photo{aspect-ratio:auto;height:70vw}
     ol.songs{grid-template-columns:repeat(2,minmax(0,1fr))}
     .pair{grid-template-columns:1fr}
+    .coda-grid{grid-template-columns:1fr;gap:2rem}
+    .embed.tall{position:relative;top:0;height:auto;width:min(100%,26rem);margin:0 auto}
   }
   @media (max-width:520px){
     body{font-size:1.125rem}
     .crow{display:block;margin:0}
+    .stills{grid-template-columns:1fr}
     .poem{margin-bottom:1.75rem}
     .poem[style*="--a:."]{max-width:75%}
     .work{padding-top:5rem}
@@ -199,7 +206,7 @@
 <!-- ============ ENSEMBLE ============ -->
 <section class="work" id="ensemble" aria-labelledby="en-h">
   <div class="col">
-    <h2 id="en-h">Ensemble</h2>
+    <h2 id="en-h">Percussion Ensemble</h2>
     <p class="when">NYU Percussion Studies, Steinhardt</p>
     <p>Alongside piano, from 2024 to 2025 I played with the percussion ensembles of NYU Steinhardt's Percussion Studies program, as the lead for non-percussion majors. Both videos start at my part.</p>
   </div>
@@ -221,24 +228,24 @@
 
 <!-- ============ CODA ============ -->
 <section class="work coda" id="coda" aria-labelledby="co-h">
-  <div class="col">
-    <h2 id="co-h">Played during a break in a thirteen-hour study session</h2>
-    <p class="when">December 14, 2026</p>
+  <div class="wide coda-grid">
+    <div class="coda-text">
+      <h2 id="co-h">If I were applying to a music program, this is the worst submission ever</h2>
+      <p class="when">December 14, 2026</p>
     <p>I chose this take among all, the one that was full of mistakes. Halfway through, I almost completely messed up. Overwhelmed, I began to cry.</p>
     <p>I recorded this during a break in a thirteen-hour study session during finals week. Before sitting down at the piano, I was exhausted, anxious, and full of self-doubt. I could feel my hands shaking.</p>
     <p>I chose to submit this recording because it truly captured what music means to me. Playing has never been about demonstrating perfect technique. This piece holds years of memories for me; this evening, playing it helped me forgive myself and find my way back to courage.</p>
     <p>As I write this, I&rsquo;m watching the video again. When it reached that moment (<a href="#coda-video" id="jump">2:39</a>), I&rsquo;m moved all over again.</p>
-  </div>
-  <div class="col">
-    <div class="embed" id="coda-video"></div>
+    </div>
+    <div class="embed tall" id="coda-video"></div>
   </div>
 </section>
 
 <!-- ============ FILM ============ -->
 <section class="work" id="another" aria-labelledby="an-h">
   <div class="col">
-    <h2 id="an-h">Another</h2>
-    <p class="when">Short film, made in high school</p>
+    <h2 id="an-h">Another, a short film</h2>
+    <p class="when">Made in high school, Beijing</p>
     <p>A twenty-minute film made with my classmates for the film festival at the High School Affiliated to Renmin University of China, Beijing.</p>
     <div class="film">
       <dl>
@@ -247,6 +254,14 @@
         <dt>Language</dt><dd>Mandarin, without English subtitles</dd>
       </dl>
       <a href="https://www.bilibili.com/video/BV1AY4y1678h/" target="_blank" rel="noopener">Watch on bilibili</a>
+    </div>
+  </div>
+  <div class="wide">
+    <div class="stills">
+      <img src="img/film/01.jpg" alt="Title card of Another over a blurred red banner" loading="lazy">
+      <img src="img/film/02.jpg" alt="Still: a student leaning against a bookshelf beside a lamp at night" loading="lazy">
+      <img src="img/film/03.jpg" alt="Still: a student writing beside a stack of worn textbooks" loading="lazy">
+      <img src="img/film/04.jpg" alt="Still: a student by a classroom window looking up" loading="lazy">
     </div>
   </div>
 </section>
