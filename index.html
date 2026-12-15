@@ -36,9 +36,9 @@
   .wide{max-width:var(--wide);margin:0 auto;padding:0 1.5rem}
 
   /* opening */
-  header.cover{max-width:46rem;min-height:78vh;display:flex;flex-direction:column;justify-content:center}
+  header.cover{max-width:46rem;min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
   header.cover h1{font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.1;margin:0 0 .4em;letter-spacing:-.01em}
-  header.cover p{margin:0 0 1em;max-width:31rem}
+  header.cover p{margin:0 0 1em;max-width:40rem}
   header.cover .apply{color:var(--quiet)}
 
   /* work headings */
@@ -196,7 +196,7 @@
   <div class="wide">
     <div class="pair">
       <div>
-        <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/IpRauEE9mEA?start=712&rel=0" title="African Gyil ensemble concert, marimba trio" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/IpRauEE9mEA?start=1078&rel=0" title="African Gyil ensemble concert, marimba trio" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
         <h3>African Gyil ensemble</h3>
         <p>A marimba trio. I am on the left marimba.</p>
       </div>
@@ -229,10 +229,12 @@
 <!-- ============ CODA ============ -->
 <section class="work coda" id="coda" aria-labelledby="co-h">
   <div class="col">
-    <h2 id="co-h">Played during a break in a 13-hour study session</h2>
-    <p class="when">Finals week, December 2026</p>
-    <p>If I were applying to a music program, this would be one of the worst submissions I could send. Halfway through, I made a mistake and started crying. I kept playing anyway.</p>
-    <p>What this shows is not a performance. It is what music is for me: the place where I forgive myself, and find my way back to courage.</p>
+    <h2 id="co-h">Played during a break in a thirteen-hour study session</h2>
+    <p class="when">December 14, 2026</p>
+    <p>I chose this take among all, the one that was full of mistakes. Halfway through, I almost completely messed up. Overwhelmed, I began to cry.</p>
+    <p>I recorded this during a break in a thirteen-hour study session during finals week. Before sitting down at the piano, I was exhausted, anxious, and full of self-doubt. I could feel my hands shaking.</p>
+    <p>I chose to submit this recording because it truly captured what music means to me. Playing has never been about demonstrating perfect technique. This piece holds years of memories for me; this evening, playing it helped me forgive myself and find my way back to courage.</p>
+    <p>As I write this, I&rsquo;m watching the video again. When it reached that moment (<a href="#coda-video" id="jump">2:39</a>), I&rsquo;m moved all over again.</p>
   </div>
   <div class="col">
     <div class="embed" id="coda-video"></div>
@@ -245,7 +247,7 @@
 
 <script>
 /* ---------- settings ---------- */
-const CODA_VIDEO_ID = "";           // YouTube ID of the 13-hour-session video
+const CODA_VIDEO_ID = "bRhupeus9Ns";
 /* -------------------------------- */
 
 const SONGS = [
@@ -352,12 +354,16 @@ function placeholder(el, text) {
 
 /* ---------- coda video ---------- */
 const coda = document.getElementById("coda-video");
-if (CODA_VIDEO_ID) {
-  coda.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${CODA_VIDEO_ID}?rel=0" title="Piano, played during a break in a 13-hour study session" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-} else {
-  coda.style.background = "var(--stage)";
-  placeholder(coda, "The video will appear here.");
+function codaFrame(start, autoplay) {
+  coda.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${CODA_VIDEO_ID}?rel=0${start ? "&start=" + start : ""}${autoplay ? "&autoplay=1" : ""}" title="Piano, played during a break in a thirteen-hour study session" ${autoplay ? "" : 'loading="lazy"'} allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 }
+codaFrame(0, false);
+document.getElementById("jump").addEventListener("click", e => {
+  e.preventDefault();
+  vids[current].pause(); setPaused(true);
+  codaFrame(159, true);
+  coda.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+});
 </script>
 </body>
 </html>
