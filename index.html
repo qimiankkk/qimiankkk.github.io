@@ -120,7 +120,9 @@
   .poem img{cursor:zoom-in}
   .lb{position:fixed;inset:0;margin:0;z-index:50;background:rgba(15,17,21,.97);display:flex;align-items:center;justify-content:center;padding:3vh 4vw}
   .lb[hidden]{display:none}
-  .lb img{max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;cursor:zoom-out}
+  .lb img{max-width:100%;max-height:88vh;width:auto;height:auto;object-fit:contain;cursor:zoom-in;transition:transform .25s ease;touch-action:none}
+  .lb img.zoom{transform:scale(2.4);cursor:zoom-out;transition:transform .25s ease, transform-origin 0s}
+  .lb{overflow:hidden}
   .lb figcaption{position:absolute;left:0;right:0;bottom:1.2vh;text-align:center;color:var(--stage-quiet);font-size:1.05rem}
   .lb button{position:absolute;background:none;border:0;color:var(--stage-ink);font:inherit;font-size:2.4rem;line-height:1;cursor:pointer;padding:1rem}
   .lb .x{top:.5rem;right:1rem;font-size:2rem}
@@ -199,7 +201,7 @@
     <p class="when">Street poems, a live reading, and a collaboration, summer 2024</p>
     <p>I cut words and images from books on the outdoor shelves of the Strand bookstore and reassembled them into poems, which I then posted on street corners around New York City. I read the series at <i>Sixty Seconds</i>, a live show in Manhattan with an audience of two hundred, and later brought together dozens of New York artists to create one long collage poem together.</p>
     <p>It is always fun to see how fragments of someone else&rsquo;s language could become a way to say something of my own.</p>
-    <p class="howto">Click any photograph to see it larger.</p>
+    <p class="howto">Click any photograph to see it larger, then click again to look closely at the details.</p>
   </div>
   <div class="wide">
     <div class="collage">
@@ -230,19 +232,19 @@
   <div class="col">
     <h2 id="en-h">Percussion Ensemble Concerts</h2>
     <p class="when">NYU Percussion Studies, Steinhardt</p>
-    <p>Alongside piano, from 2024 to 2025 I played with the percussion ensembles of NYU Steinhardt's Percussion Studies program, as the lead for non-percussion majors. Both videos start at my part.</p>
+    <p>From elementary school onward, I served as principal percussionist in my school orchestras. From 2024 to 2025 I played with the percussion ensembles of NYU Steinhardt's Percussion Studies program, as the lead for non-percussion majors. Both videos are cued to the most fun sections featuring my playing.</p>
   </div>
   <div class="wide">
     <div class="pair">
       <div>
-        <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/IpRauEE9mEA?start=1078&rel=0" title="African Gyil ensemble concert, marimba trio" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-        <h3>African Gyil ensemble</h3>
-        <p>A marimba trio. I am on the left marimba.</p>
+        <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/IpRauEE9mEA?start=1078&rel=0" title="Nite Song, African Gyil Ensemble, marimba trio" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+        <h3>&ldquo;Nite Song&rdquo;</h3>
+        <p>African Gyil Ensemble. A marimba trio; I am on the left marimba.</p>
       </div>
       <div>
-        <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/1vDfmhjBBeE?start=4322&rel=0" title="NYU Steel Band concert, spring 2025" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
-        <h3>NYU Steel Band, spring 2025</h3>
-        <p>I play cello pan, second row, far left.</p>
+        <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/1vDfmhjBBeE?start=4322&rel=0" title="Fruit Punch, NYU Steel Band, spring 2025" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+        <h3>&ldquo;Fruit Punch&rdquo;</h3>
+        <p>NYU Steel Band, spring 2025. I play cello pan, second row, far left.</p>
       </div>
     </div>
   </div>
@@ -430,6 +432,7 @@ let shot = 0, lastFocus = null;
 function openLb(i) {
   shot = (i + shots.length) % shots.length;
   const im = shots[shot];
+  lbImg.classList.remove("zoom"); lbImg.style.transformOrigin = "50% 50%";
   lbImg.src = im.src; lbImg.alt = im.alt;
   lbCap.textContent = im.closest("figure").querySelector("figcaption")?.textContent || "";
   if (lb.hidden) { lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = "hidden"; lb.querySelector(".x").focus(); }
@@ -440,7 +443,18 @@ shots.forEach((im, i) => {
   im.addEventListener("click", () => openLb(i));
   im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(i); } });
 });
-lb.addEventListener("click", e => { if (e.target === lb || e.target === lbImg) closeLb(); });
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+function aim(x, y) {
+  // offsetLeft/Width ignore the zoom transform, so the origin tracks the pointer without jitter
+  const px = Math.min(100, Math.max(0, (x - lbImg.offsetLeft) / lbImg.offsetWidth * 100));
+  const py = Math.min(100, Math.max(0, (y - lbImg.offsetTop) / lbImg.offsetHeight * 100));
+  lbImg.style.transformOrigin = `${px}% ${py}%`;
+}
+lbImg.addEventListener("click", e => {
+  if (!lbImg.classList.contains("zoom")) aim(e.clientX, e.clientY);
+  lbImg.classList.toggle("zoom");
+});
+lbImg.addEventListener("pointermove", e => { if (lbImg.classList.contains("zoom")) aim(e.clientX, e.clientY); });
 lb.querySelector(".x").addEventListener("click", closeLb);
 lb.querySelector(".prev").addEventListener("click", () => openLb(shot - 1));
 lb.querySelector(".next").addEventListener("click", () => openLb(shot + 1));
