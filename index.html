@@ -49,17 +49,24 @@
   .note{color:var(--quiet);font-size:1rem}
 
   /* twelve songs stage */
-  .stage{background:var(--stage);color:var(--stage-ink);margin-top:3rem;padding:2.5rem 0 2.25rem}
-  .frame{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);align-items:stretch}
-  .video{position:relative;aspect-ratio:16/9;background:#000}
-  .video iframe,.video .placeholder{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .placeholder{display:flex;align-items:center;justify-content:center;color:var(--stage-quiet);font-style:italic;text-align:center;padding:2rem}
-  .photo{position:relative;min-height:12rem}
-  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:0 0 0 1.25rem;opacity:0;transition:opacity .7s ease}
+  .stage{--h:min(calc(94vw * .38), 74vh);background:var(--stage);color:var(--stage-ink);margin-top:3rem;padding:3vw 0 2.25rem}
+  .stage .wide{max-width:none;padding:0 3vw}
+  .frame{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5vw;align-items:stretch}
+  .video{position:relative;height:var(--h);aspect-ratio:1772/1080;background:#000;cursor:pointer}
+  .video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0}
+  .video video.on{opacity:1}
+  .play{position:absolute;inset:0;margin:auto;width:5.5rem;height:5.5rem;border-radius:50%;border:1px solid rgba(236,234,228,.6);background:rgba(23,26,32,.45);color:var(--stage-ink);font:inherit;font-size:1.05rem;cursor:pointer}
+  .play:hover{background:rgba(23,26,32,.7)}
+  .play[hidden]{display:none}
+  .photo{position:relative;height:var(--h)}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .7s ease}
   .photo img.on{opacity:1}
 
+  .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--stage-quiet);font-style:italic;text-align:center;padding:2rem}
+
   .controls{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin:1.75rem 0 .75rem}
-  .controls .now{font-size:1.35rem;font-style:italic}
+  .controls .now{font-size:1.5rem;font-style:italic}
+  .controls .btns{display:flex;gap:1.5rem}
   .mode{background:none;border:0;color:var(--stage-quiet);font:inherit;font-size:1rem;cursor:pointer;padding:.2rem 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
   .mode:hover{color:var(--stage-ink)}
 
@@ -99,9 +106,10 @@
   footer.col{padding-top:7rem;padding-bottom:4rem;color:var(--quiet);font-size:1rem}
 
   @media (max-width:900px){
-    .frame{grid-template-columns:1fr}
-    .photo{height:62vw;margin-top:1rem}
-    .photo img{padding:0}
+    .stage{--h:auto}
+    .frame{grid-template-columns:1fr;gap:1rem}
+    .video{height:auto;width:100%}
+    .photo{height:62vw}
     ol.songs{grid-template-columns:repeat(2,minmax(0,1fr))}
     .collage{columns:2}
     .pair{grid-template-columns:1fr}
@@ -131,18 +139,23 @@
     <h2 id="ts-h">Twelve Songs</h2>
     <p class="when">Piano performance and double-exposure photographs, summer 2024</p>
     <p>On a summer evening I played twelve pieces on the central lawn of Madison Square Park, beneath a white bedsheet that covered me and the piano entirely. Each piece has stayed with me for years. Afterward I made one double-exposure photograph for each, rewinding the film to lay two moments of my life onto a single frame.</p>
-    <p>Choose a title to hear that piece beside its photograph. The player moves on to the next piece after a few seconds; switch to listening in full to stay.</p>
+    <p>Each piece is a short excerpt from that evening, shown beside its photograph. Press play to hear all twelve in order, about three minutes, or choose a title.</p>
   </div>
 
   <div class="stage">
     <div class="wide">
       <div class="frame">
-        <div class="video" id="player-box"><div id="player"></div></div>
+        <div class="video" id="screen">
+          <button class="play" id="play" type="button" aria-label="Play the twelve songs">Play</button>
+        </div>
         <div class="photo" id="photo" aria-live="polite"></div>
       </div>
       <div class="controls">
         <span class="now" id="now">Untitled Song</span>
-        <button class="mode" id="mode" type="button" aria-pressed="false">Listen in full</button>
+        <span class="btns">
+          <button class="mode" id="pause" type="button">Pause</button>
+          <button class="mode" id="mode" type="button" aria-pressed="false">Stop after each piece</button>
+        </span>
       </div>
       <ol class="songs" id="songs"></ol>
     </div>
@@ -231,143 +244,110 @@
 </footer>
 
 <script>
-/* ---------- settings: edit these ---------- */
-const TWELVE_SONGS_VIDEO_ID = "";   // YouTube ID of the full Madison Square Park performance
+/* ---------- settings ---------- */
 const CODA_VIDEO_ID = "";           // YouTube ID of the 13-hour-session video
-const PREVIEW_SECONDS = 5;          // how long each piece plays before moving on
-/* ------------------------------------------ */
+/* -------------------------------- */
 
 const SONGS = [
-  ["Untitled Song", "0:00"],
-  ["Beethoven, Piano Sonata No. 14 in C-sharp minor, “Moonlight”", "2:13"],
-  ["Small Happiness", "8:12"],
-  ["Beethoven, Piano Sonata No. 8 in C minor, II", "11:53"],
-  ["The Truth That You Leave", "18:06"],
-  ["One Summer’s Day, after Rachmaninoff", "22:22"],
-  ["Without You", "23:43"],
-  ["Crescent Moon Serenade", "27:30"],
-  ["Mystery of Love", "31:01"],
-  ["Endless Rain", "37:32"],
-  ["Misty", "45:32"],
-  ["Engagement Party", "48:29"]
+  "Untitled Song",
+  "Beethoven, Piano Sonata No. 14 in C-sharp minor, \u201cMoonlight\u201d",
+  "Small Happiness",
+  "Beethoven, Piano Sonata No. 8 in C minor, II",
+  "The Truth That You Leave",
+  "One Summer\u2019s Day, after Rachmaninoff",
+  "Without You",
+  "Crescent Moon Serenade",
+  "Mystery of Love",
+  "Endless Rain",
+  "Misty",
+  "Engagement Party"
 ];
-const secs = s => s.split(":").reduce((a, b) => a * 60 + +b, 0);
-const T = SONGS.map(s => secs(s[1]));
-
+const pad = i => String(i + 1).padStart(2, "0");
 const list = document.getElementById("songs");
 const photo = document.getElementById("photo");
+const screen = document.getElementById("screen");
 const now = document.getElementById("now");
 const modeBtn = document.getElementById("mode");
+const pauseBtn = document.getElementById("pause");
+const playBtn = document.getElementById("play");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-SONGS.forEach(([title, time], i) => {
+const vids = SONGS.map((title, i) => {
   const li = document.createElement("li");
-  li.innerHTML = `<button type="button"><span><span class="bar"></span>${title}<span class="t">${time}</span></span></button>`;
-  li.querySelector("button").addEventListener("click", () => go(i, true));
+  li.innerHTML = `<button type="button"><span><span class="bar"></span>${title}</span></button>`;
+  li.querySelector("button").addEventListener("click", () => go(i));
   list.appendChild(li);
+
   const img = document.createElement("img");
-  img.src = `img/songs/${String(i + 1).padStart(2, "0")}.jpg`;
+  img.src = `img/songs/${pad(i)}.jpg`;
   img.alt = `Double-exposure photograph for ${title}`;
   if (i > 1) img.loading = "lazy";
   photo.appendChild(img);
+
+  const v = document.createElement("video");
+  v.src = `video/${pad(i)}.mp4`;
+  v.poster = `video/${pad(i)}.jpg`;
+  v.preload = i < 2 ? "auto" : "metadata";
+  v.playsInline = true;
+  v.addEventListener("timeupdate", () => { if (i === current) progress(v); });
+  v.addEventListener("ended", () => {
+    if (i !== current) return;
+    if (continuous && i < SONGS.length - 1) go(i + 1);
+    else setPaused(true);
+  });
+  screen.insertBefore(v, playBtn);
+  return v;
 });
 const buttons = [...list.querySelectorAll("button")];
 const imgs = [...photo.querySelectorAll("img")];
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current = -1, continuous = true;
 
-let current = -1, preview = true, player = null, timer = null, remaining = 0, startedAt = 0, waiting = false;
-
+function progress(v) {
+  const b = buttons[current].querySelector(".bar");
+  if (v.duration) b.style.width = (100 * v.currentTime / v.duration) + "%";
+}
 function show(i) {
-  if (i === current) return;
+  if (current >= 0 && current !== i) { vids[current].pause(); vids[current].currentTime = 0; }
   current = i;
+  vids.forEach((v, k) => v.classList.toggle("on", k === i));
   imgs.forEach((im, k) => im.classList.toggle("on", k === i));
-  buttons.forEach((b, k) => b.setAttribute("aria-current", k === i ? "true" : "false"));
-  now.textContent = SONGS[i][0];
-  resetBar();
+  buttons.forEach((b, k) => {
+    b.setAttribute("aria-current", k === i ? "true" : "false");
+    if (k !== i) b.querySelector(".bar").style.width = "0";
+  });
+  now.textContent = SONGS[i];
+  if (vids[i + 1]) vids[i + 1].preload = "auto";   // warm up the next clip
 }
-function bar() { return buttons[current]?.querySelector(".bar"); }
-function resetBar() {
-  document.querySelectorAll(".bar").forEach(b => { b.style.transition = "none"; b.style.width = "0"; });
-}
-function runBar(ms) {
-  const b = bar(); if (!b || reduce) return;
-  b.style.transition = "none";
-  b.style.width = (100 * (1 - ms / (PREVIEW_SECONDS * 1000))) + "%";
-  b.getBoundingClientRect();
-  b.style.transition = `width ${ms}ms linear`;
-  b.style.width = "100%";
-}
-function freezeBar() {
-  const b = bar(); if (!b) return;
-  const w = getComputedStyle(b).width;
-  b.style.transition = "none"; b.style.width = w;
-}
-function clearTimer() { clearTimeout(timer); timer = null; }
-function startTimer(ms) {
-  clearTimer();
-  if (!preview || current >= SONGS.length - 1) return;
-  remaining = ms; startedAt = Date.now();
-  runBar(ms);
-  timer = setTimeout(() => go(current + 1, false), ms);
-}
-
-function go(i, fromClick) {
+function go(i) {
   show(i);
-  clearTimer();
-  if (player && player.seekTo) {
-    waiting = true;                 // start counting once playback actually resumes
-    player.seekTo(T[i], true);
-    player.playVideo();
-  } else {
-    startTimer(PREVIEW_SECONDS * 1000);   // no video yet: still cycle the photographs
-  }
+  vids[i].currentTime = 0;
+  vids[i].play().then(() => setPaused(false)).catch(() => setPaused(true));
 }
-
+function setPaused(p) {
+  playBtn.hidden = !p;
+  pauseBtn.textContent = p ? "Play" : "Pause";
+}
+function toggle() {
+  const v = vids[current];
+  if (v.paused) {
+    if (v.ended) v.currentTime = 0;
+    v.play().then(() => setPaused(false));
+  } else { v.pause(); setPaused(true); }
+}
+playBtn.addEventListener("click", e => { e.stopPropagation(); toggle(); });
+pauseBtn.addEventListener("click", toggle);
+screen.addEventListener("click", toggle);
 modeBtn.addEventListener("click", () => {
-  preview = !preview;
-  modeBtn.textContent = preview ? "Listen in full" : "Move on after a few seconds";
-  modeBtn.setAttribute("aria-pressed", String(!preview));
-  if (!preview) { clearTimer(); resetBar(); }
-  else if (!player || player.getPlayerState?.() === 1) startTimer(PREVIEW_SECONDS * 1000);
+  continuous = !continuous;
+  modeBtn.textContent = continuous ? "Stop after each piece" : "Play all in order";
+  modeBtn.setAttribute("aria-pressed", String(!continuous));
 });
 
 show(0);
+setPaused(true);
 
-/* ---------- YouTube ---------- */
 function placeholder(el, text) {
   el.innerHTML = `<div class="placeholder">${text}</div>`;
-}
-if (TWELVE_SONGS_VIDEO_ID) {
-  const s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(s);
-} else {
-  placeholder(document.getElementById("player-box"), "The performance video will appear here.");
-}
-
-window.onYouTubeIframeAPIReady = function () {
-  player = new YT.Player("player", {
-    videoId: TWELVE_SONGS_VIDEO_ID,
-    host: "https://www.youtube-nocookie.com",
-    playerVars: { rel: 0, modestbranding: 1, playsinline: 1 },
-    events: { onStateChange: onState }
-  });
-  setInterval(follow, 500);
-};
-function onState(e) {
-  if (e.data === YT.PlayerState.PLAYING) {
-    if (waiting) { waiting = false; startTimer(PREVIEW_SECONDS * 1000); }
-    else if (preview && !timer && remaining > 0) startTimer(remaining);
-    else if (preview && !timer && current < SONGS.length - 1) startTimer(PREVIEW_SECONDS * 1000);
-  } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
-    if (timer) { remaining = Math.max(0, remaining - (Date.now() - startedAt)); clearTimer(); freezeBar(); }
-  }
-}
-/* keep the photograph in step when someone scrubs or listens in full */
-function follow() {
-  if (!player || !player.getCurrentTime || waiting) return;
-  const t = player.getCurrentTime();
-  let i = 0; while (i + 1 < T.length && t >= T[i + 1] - 0.5) i++;
-  if (i !== current) { show(i); if (preview && player.getPlayerState() === 1) startTimer(PREVIEW_SECONDS * 1000); }
 }
 
 /* ---------- coda video ---------- */

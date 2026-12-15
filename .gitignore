@@ -1,0 +1,4 @@
+img/video/
+*.MOV
+*.mov
+.DS_Store
